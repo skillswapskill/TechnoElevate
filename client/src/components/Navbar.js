@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SITE, SERVICES } from "@/lib/config";
+import Icon from "@/components/Icon";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -19,7 +20,7 @@ export default function Navbar() {
 
   return (
     <header className="site-nav">
-      <div className="nav-inner glass">
+      <div className="nav-inner">
         <Link href="/" className="brand" onClick={close}>
           <span className="brand-mark">T</span>
           <span>{SITE.shortName}</span>
@@ -48,7 +49,7 @@ export default function Navbar() {
               aria-expanded={servicesOpen}
               onClick={() => setServicesOpen((v) => !v)}
             >
-              Services ▾
+              Services <Icon name="chevron" size={15} />
             </button>
             <div className="nav-drop-menu glass">
               {SERVICES.map((s) => (
@@ -70,7 +71,7 @@ export default function Navbar() {
               aria-expanded={productsOpen}
               onClick={() => setProductsOpen((v) => !v)}
             >
-              Products ▾
+              Products <Icon name="chevron" size={15} />
             </button>
             <div className="nav-drop-menu glass">
               <a
@@ -82,7 +83,7 @@ export default function Navbar() {
                   close();
                 }}
               >
-                {SITE.product.name} ↗
+                {SITE.product.name} <Icon name="external" size={15} />
               </a>
             </div>
           </div>

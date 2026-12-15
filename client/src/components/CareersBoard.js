@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { API_BASE } from "@/lib/config";
+import Icon from "@/components/Icon";
 
 const EMPTY_FORM = {
   name: "",
@@ -95,10 +96,7 @@ export default function CareersBoard({ jobs, departments }) {
     <section className="section careers-board-section" id="open-roles">
       <div className="container">
         <div className="careers-board-heading careers-board-heading-simple">
-          <div>
-            <div className="eyebrow">Careers</div>
-            <h1 className="section-title">Open positions</h1>
-          </div>
+          <h1 className="section-title">Open positions</h1>
         </div>
 
         <div className="career-filters glass">
@@ -139,6 +137,10 @@ export default function CareersBoard({ jobs, departments }) {
                     <span className="job-type">{job.type}</span>
                   </div>
                   <h2>{job.title}</h2>
+                  <p>{job.description}</p>
+                  <div className="job-skills">
+                    {job.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                  </div>
                 </div>
                 <div className="job-card-side">
                   <div className="job-meta">
@@ -161,8 +163,7 @@ export default function CareersBoard({ jobs, departments }) {
       {selectedJob && (
         <div className="app-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedJob(null); }}>
           <div className="app-modal application-modal" role="dialog" aria-modal="true" aria-labelledby="application-title">
-            <button className="app-modal-close" type="button" onClick={() => setSelectedJob(null)} aria-label="Close application form">×</button>
-            <div className="eyebrow">Job application</div>
+            <button className="app-modal-close" type="button" onClick={() => setSelectedJob(null)} aria-label="Close application form"><Icon name="close" size={18} /></button>
             <h2 id="application-title">Apply for {selectedJob.title}</h2>
             <div className="application-selected-job">
               <span>{selectedJob.department}</span>
@@ -173,7 +174,7 @@ export default function CareersBoard({ jobs, departments }) {
 
             {status.type === "success" ? (
               <div className="application-success">
-                <span aria-hidden="true">✓</span>
+                <span aria-hidden="true"><Icon name="check" size={26} /></span>
                 <h3>Thank you for applying</h3>
                 <p>{status.message}</p>
                 <button className="btn btn-primary" type="button" onClick={() => setSelectedJob(null)}>Browse more roles</button>

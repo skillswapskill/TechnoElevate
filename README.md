@@ -3,10 +3,9 @@
 Basic business website built with **Next.js** (client) and **Express** (server).
 
 ## Features
-- Modern responsive landing page with Navy/Cream/Coral frosted-glass UI
-- Lightweight CSS/SVG animations and native scroll reveals with a simplified mobile rendering budget
-- Interactive four-step project journey with a progress ring, animated bars, celebratory details, and reduced-motion support
-- Gradient reading-progress indicator and animated, accessible form feedback
+- Modern responsive landing page with flat Navy/Cream/Coral UI (solid panels, 1px borders)
+- Lightweight CSS/SVG animations with a simplified mobile rendering budget and reduced-motion support
+- Interactive four-step project journey (plain accessible tabs) and a solid reading-progress indicator
 - Static SSR HTML, structured data, canonical URLs, sitemap, robots, and social images
 - Services pages: Digital Marketing, Website Building, LLM Training, Data Leveling, Outsourcing, Corporate Contracting
 - Service inquiry forms that submit leads to backend

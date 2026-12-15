@@ -1,9 +1,9 @@
 ﻿import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import Icon from "@/components/Icon";
-import LineField from "@/components/LineField";
 import HeroTitle from "@/components/HeroTitle";
 import MotionReveal from "@/components/MotionReveal";
+import CapabilityStrip from "@/components/CapabilityStrip";
 import SectorCharts from "@/components/SectorCharts";
 import MomentumJourney from "@/components/MomentumJourney";
 import { SITE, SERVICES, OFFICE_MAP_URL } from "@/lib/config";
@@ -21,7 +21,6 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-label="Techno Elevate introduction">
-        <LineField />
         <div className="container hero-grid">
           <MotionReveal className="hero-copy" y={18}>
             <HeroTitle />
@@ -34,21 +33,13 @@ export default function HomePage() {
               <Link href="#contact" className="btn btn-primary">Start a project <Icon name="arrow" size={18} /></Link>
               <Link href="#services" className="btn btn-secondary">Explore our services</Link>
             </div>
-            <div className="hero-meta">
-              <div className="avatar-stack" aria-hidden="true"><span>IT</span><span>AI</span><span>UX</span></div>
-              <p>Clear consulting. Accountable engineering.<br /><strong>One technology partner for your digital journey.</strong></p>
-            </div>
+            <p className="hero-meta">Clear consulting. Accountable engineering. One technology partner for your digital journey.</p>
           </MotionReveal>
 
-          <MotionReveal className="hero-visual" delay={0.18} y={36}>
-            <div className="visual-glow" />
-            <div className="visual-card glass">
-              <div className="visual-head">
-                <div className="window-dots" aria-hidden="true"><span /><span /><span /></div>
-                <span>TE / SOFTWARE & IT SERVICES</span>
-              </div>
+          <MotionReveal className="hero-visual">
+            <div className="visual-card">
               <div className="visual-intro">
-                <h2>Technology that works<br />for your business.</h2>
+                <h2>Technology that works for your business.</h2>
                 <p>Software, AI, data, and digital capabilities delivered with clarity.</p>
               </div>
               <div className="visual-service-list">
@@ -60,51 +51,30 @@ export default function HomePage() {
                   </Link>
                 ))}
               </div>
-              <div className="visual-footer">
-                <div><span>Approach</span><strong>Business-first</strong></div>
-                <div><span>Delivery</span><strong>Accountable</strong></div>
-                <div><span>Engagement</span><strong>Flexible</strong></div>
-              </div>
             </div>
           </MotionReveal>
         </div>
       </section>
 
+      <CapabilityStrip />
+
       <section className="section" id="services">
         <div className="container">
           <MotionReveal>
             <div className="section-heading-row">
-              <div>
-                <div className="eyebrow">What we do</div>
-                <h2 className="section-title">Software and IT expertise<br />for modern organizations.</h2>
-              </div>
+              <h2 className="section-title">Software and IT expertise for modern organizations.</h2>
               <p className="section-sub">Six focused service lines covering software development, digital growth, AI, data, and corporate delivery — shaped around your business objectives.</p>
             </div>
           </MotionReveal>
-          <div className="services-intro">
-            <p className="section-sub">
-              From custom website building and software development to digital marketing, LLM training, data leveling, IT outsourcing, and corporate contracting, we deliver secure, scalable, and business-first technology solutions for growing organizations.
-            </p>
-            <div className="services-intro-links">
-              {SERVICES.map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`}>
-                  {s.title}
-                </Link>
-              ))}
-            </div>
-          </div>
           <div className="grid-3 services-grid">
             {SERVICES.map((service, index) => (
-              <MotionReveal key={service.slug} className="service-reveal" delay={index * 0.09}>
-                <article className="card glass service-card">
-                  <div className="card-top">
-                    <div className="card-icon"><Icon name={serviceIcons[service.slug]} size={25} /></div>
-                    <span className="card-number">0{index + 1}</span>
-                  </div>
+              <MotionReveal key={service.slug} className="service-reveal" animate delay={index * 0.08}>
+                <article className="card service-card">
+                  <div className="card-icon"><Icon name={serviceIcons[service.slug]} size={22} /></div>
                   <h3>{service.title}</h3>
                   <p>{service.short}</p>
                   <ul className="service-points">
-                    {service.points.slice(0, 3).map((point) => <li key={point}><span>✓</span>{point}</li>)}
+                    {service.points.slice(0, 3).map((point) => <li key={point}><Icon name="check" size={16} />{point}</li>)}
                   </ul>
                   <Link href={`/services/${service.slug}`} className="card-link">Explore service <Icon name="arrow" size={17} /></Link>
                 </article>
@@ -121,29 +91,23 @@ export default function HomePage() {
       <section className="section about-section" id="about">
         <div className="container about-grid">
           <MotionReveal className="about-copy">
-            <div className="eyebrow">Why Techno Elevate</div>
-            <h2 className="section-title">Business-first thinking.<br />Technology done right.</h2>
+            <h2 className="section-title">Business-first thinking. Technology done right.</h2>
             <p className="section-sub">We make software and technology easier to understand and simpler to act on. Every engagement is clear, collaborative, and grounded in your business objectives — without unnecessary complexity.</p>
             <Link href="#contact" className="text-link">Let’s work together <Icon name="arrow" size={18} /></Link>
           </MotionReveal>
-          <MotionReveal className="about-bento" delay={0.12}>
-            <div className="bento-card glass bento-large">
-              <span className="bento-label">Our promise</span>
-              <strong>Built with care.<br />Designed to perform.</strong>
-              <div className="bento-line"><i /><i /><i /></div>
-            </div>
-            <div className="bento-card glass">
-              <span className="bento-label">Leadership</span>
-              <h3>{SITE.founder.name}</h3>
-              <p>{SITE.founder.title}</p>
+          <MotionReveal className="about-facts">
+            <div className="about-fact">
+              <h3>Leadership</h3>
+              <p>{SITE.founder.name}, {SITE.founder.title}</p>
               <a href={`tel:${SITE.founder.phone.replace(/\s+/g, "")}`}>{SITE.founder.phone}</a>
             </div>
-            <a className="bento-card glass product-card" href={SITE.product.href} target="_blank" rel="noopener noreferrer">
-              <span className="bento-label">Our product</span>
-              <h3>{SITE.product.name}<Icon name="external" size={20} /></h3>
+            <div className="about-fact">
+              <h3>Our product: {SITE.product.name}</h3>
               <p>Discover a smarter way to connect, share, and grow.</p>
-              <span className="text-link">Visit skillswap.company <Icon name="arrow" size={16} /></span>
-            </a>
+              <a href={SITE.product.href} target="_blank" rel="noopener noreferrer">
+                Visit skillswap.company <Icon name="external" size={15} />
+              </a>
+            </div>
           </MotionReveal>
         </div>
       </section>
@@ -151,7 +115,6 @@ export default function HomePage() {
       <section className="section contact-section" id="contact">
         <div className="container">
           <MotionReveal className="contact-heading">
-            <div className="eyebrow">Start a conversation</div>
             <h2 className="section-title">Have a challenge? Let’s solve it together.</h2>
             <p className="section-sub">Tell us what your organization needs. Our software and IT services team will help you identify a practical way forward.</p>
           </MotionReveal>

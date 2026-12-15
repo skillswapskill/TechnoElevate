@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import Icon from "@/components/Icon";
 import MotionReveal from "@/components/MotionReveal";
 import { SERVICES, SITE_URL } from "@/lib/config";
 
@@ -39,8 +40,7 @@ export default function ServicePage({ service }) {
   return (
     <>
       <section className="page-hero">
-        <MotionReveal className="container" y={22}>
-          <div className="eyebrow">Software Services</div>
+        <MotionReveal className="container">
           <h1>{service.title}</h1>
           <p>{service.description}</p>
         </MotionReveal>
@@ -56,7 +56,7 @@ export default function ServicePage({ service }) {
           <ul className="check-list">
             {service.points.map((point) => (
               <li key={point}>
-                <span className="check">✓</span>
+                <span className="check"><Icon name="check" size={14} /></span>
                 <span>{point}</span>
               </li>
             ))}
@@ -66,9 +66,8 @@ export default function ServicePage({ service }) {
             We deliver {service.title.toLowerCase()} with a business-first mindset — timelines you can rely on,
             requirements you actually see and review, and measurable outcomes, not just activity.
           </p>
-          <div className="founder-card" style={{ marginTop: "1.5rem" }}>
-            <div className="label">Need help deciding?</div>
-            <h3>Let’s talk</h3>
+          <div className="founder-card">
+            <h3>Need help deciding?</h3>
             <p>Tell us what you need to achieve and we’ll recommend the right approach for your business.</p>
           </div>
         </MotionReveal>

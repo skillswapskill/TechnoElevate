@@ -84,6 +84,28 @@ const paths = {
       <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
     </>
   ),
+  send: (
+    <>
+      <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+      <path d="M22 2 11 13" />
+    </>
+  ),
+  home: (
+    <>
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+      <path d="M9 22V12h6v10" />
+    </>
+  ),
+  activity: (
+    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+  ),
+  check: <path d="M4 12.5 9.5 18 20 6.5" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
+  close: (
+    <>
+      <path d="M5 5l14 14M19 5 5 19" />
+    </>
+  ),
 };
 
 export default function Icon({ name, size = 24, className = "" }) {

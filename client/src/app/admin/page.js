@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { API_BASE } from "@/lib/config";
+import Icon from "@/components/Icon";
 
 const TOKEN_KEY = "te_admin_token";
 
@@ -26,10 +27,17 @@ function StatCard({ label, value, note, accent }) {
   );
 }
 
+function CtaButton({ label, className = "btn btn-primary", ...props }) {
+  return (
+    <button className={className} type="submit" {...props}>
+      {label}
+    </button>
+  );
+}
+
 function EmptyState({ title, text }) {
   return (
     <div className="admin-empty-state">
-      <span aria-hidden="true">＋</span>
       <h3>{title}</h3>
       <p>{text}</p>
     </div>
@@ -78,39 +86,27 @@ function DetailModal({ selection, onClose }) {
   return (
     <div className="app-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="app-modal admin-detail-modal" role="dialog" aria-modal="true" aria-labelledby="admin-detail-title">
-        <button className="app-modal-close" type="button" onClick={onClose} aria-label="Close details">×</button>
-        <div className="eyebrow">{isApplication ? `Application ${record.reference || ""}` : "Website inquiry"}</div>
+        <button className="app-modal-close" type="button" onClick={onClose} aria-label="Close details"><Icon name="close" size={18} /></button>
         <h2 id="admin-detail-title">{isApplication ? record.jobTitle : record.service}</h2>
         <div className="admin-detail-badges">
           <span className={isApplication ? "admin-status" : "lead-service"}>{isApplication ? record.status || "New" : record.source || "Website"}</span>
           <span>{formatDate(record.createdAt)}</span>
         </div>
 
-        <div className="admin-detail-grid">
+        <div className="admin-detail-grid admin-detail-core">
           <DetailItem label="Full name">{record.name}</DetailItem>
           <DetailItem label="Email"><a href={`mailto:${record.email}`}>{record.email}</a></DetailItem>
           <DetailItem label="Phone"><a href={`tel:${record.phone}`}>{record.phone}</a></DetailItem>
-          {isApplication ? (
-            <>
-              <DetailItem label="Current location">{record.location}</DetailItem>
-              <DetailItem label="Department">{record.jobDepartment}</DetailItem>
-              <DetailItem label="Experience">{record.experience}</DetailItem>
-              <DetailItem label="Notice period">{record.noticePeriod}</DetailItem>
-              <DetailItem label="Application source">{record.source}</DetailItem>
-            </>
-          ) : (
-            <>
-              <DetailItem label="Company / Organization">{record.company}</DetailItem>
-              <DetailItem label="Lead source">{record.source}</DetailItem>
-            </>
-          )}
+          {isApplication
+            ? <DetailItem label="Role">{record.jobTitle}</DetailItem>
+            : <DetailItem label="Service">{record.service}</DetailItem>}
         </div>
 
         {isApplication && (
           <div className="admin-document-links">
-            <a className="btn btn-primary" href={record.resumeLink} target="_blank" rel="noopener noreferrer">Open resume ↗</a>
-            {record.linkedinUrl && <a className="btn btn-secondary" href={record.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
-            {record.portfolioUrl && <a className="btn btn-secondary" href={record.portfolioUrl} target="_blank" rel="noopener noreferrer">Portfolio / GitHub ↗</a>}
+            <a className="btn btn-primary" href={record.resumeLink} target="_blank" rel="noopener noreferrer">Open resume</a>
+            {record.linkedinUrl && <a className="btn btn-secondary" href={record.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+            {record.portfolioUrl && <a className="btn btn-secondary" href={record.portfolioUrl} target="_blank" rel="noopener noreferrer">Portfolio / GitHub</a>}
           </div>
         )}
 
@@ -118,6 +114,26 @@ function DetailModal({ selection, onClose }) {
           <span>{isApplication ? "Candidate cover note" : "Inquiry message"}</span>
           <p>{isApplication ? record.coverLetter : record.message}</p>
         </div>
+
+        <details className="admin-accordion admin-accordion-detail">
+          <summary>More details</summary>
+          <div className="admin-accordion-body admin-detail-grid">
+            {isApplication ? (
+              <>
+                <DetailItem label="Current location">{record.location}</DetailItem>
+                <DetailItem label="Department">{record.jobDepartment}</DetailItem>
+                <DetailItem label="Experience">{record.experience}</DetailItem>
+                <DetailItem label="Notice period">{record.noticePeriod}</DetailItem>
+                <DetailItem label="Application source">{record.source}</DetailItem>
+              </>
+            ) : (
+              <>
+                <DetailItem label="Company / Organization">{record.company}</DetailItem>
+                <DetailItem label="Lead source">{record.source}</DetailItem>
+              </>
+            )}
+          </div>
+        </details>
       </div>
     </div>
   );
@@ -256,11 +272,26 @@ export default function AdminPage() {
   }, {});
   const topServices = Object.entries(serviceCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
-  const tabs = [
-    { id: "overview", label: "Overview" },
-    { id: "leads", label: "Inquiries", count: leads.length },
-    { id: "applications", label: "Applications", count: applications.length },
-    { id: "activity", label: "User activity", count: activities.length },
+  const navGroups = [
+    {
+      label: "Workspace",
+      items: [
+        { id: "overview", label: "Overview", icon: "home" },
+      ],
+    },
+    {
+      label: "Records",
+      items: [
+        { id: "leads", label: "Inquiries", icon: "mail", count: leads.length },
+        { id: "applications", label: "Applications", icon: "briefcase", count: applications.length },
+      ],
+    },
+    {
+      label: "Monitoring",
+      items: [
+        { id: "activity", label: "User activity", icon: "activity", count: activities.length },
+      ],
+    },
   ];
 
   if (checking) {
@@ -278,8 +309,7 @@ export default function AdminPage() {
       <div className="admin-wrap">
         <div className="container">
           <div className="login-card glass">
-            <div className="eyebrow">Admin Portal</div>
-            <h1>Welcome back</h1>
+            <h1>Admin sign in</h1>
             <p>Sign in to manage website inquiries, job applications, and user activity in one organized workspace.</p>
             {error && <div className="form-status error">{error}</div>}
             <form onSubmit={onLogin}>
@@ -288,7 +318,7 @@ export default function AdminPage() {
                 <input id="admin-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter admin password" required />
               </div>
               <div className="form-actions">
-                <button className="btn btn-primary" type="submit" disabled={loading}>{loading ? "Signing in..." : "Login"}</button>
+                <CtaButton label={loading ? "Signing in..." : "Login"} disabled={loading} />
               </div>
             </form>
           </div>
@@ -302,9 +332,8 @@ export default function AdminPage() {
       <div className="container">
         <div className="admin-header">
           <div>
-            <div className="eyebrow">TechnoElevate / Admin</div>
-            <h1>Business command center</h1>
-            <p>Monitor inquiries, review candidates, and follow every new website interaction.</p>
+            <h1>Admin</h1>
+            <p>Website inquiries, job applications, and user activity.</p>
           </div>
           <div className="admin-toolbar">
             <button className="btn btn-secondary" type="button" onClick={() => loadDashboard(token)} disabled={loading}>{loading ? "Refreshing..." : "Refresh data"}</button>
@@ -312,15 +341,24 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <nav className="admin-tabs glass" aria-label="Admin sections">
-          {tabs.map((tab) => (
-            <button className={activeView === tab.id ? "active" : ""} type="button" key={tab.id} onClick={() => changeView(tab.id)}>
-              {tab.label}{typeof tab.count === "number" && <span>{tab.count}</span>}
-            </button>
-          ))}
-        </nav>
+        <div className="admin-shell">
+          <nav className="admin-nav glass" aria-label="Admin sections">
+            {navGroups.map((group) => (
+              <div className="admin-nav-group" key={group.label}>
+                <span className="admin-nav-group-label">{group.label}</span>
+                {group.items.map((item) => (
+                  <button className={activeView === item.id ? "active" : ""} type="button" key={item.id} onClick={() => changeView(item.id)}>
+                    <Icon name={item.icon} size={18} />
+                    <span className="admin-nav-label">{item.label}</span>
+                    {typeof item.count === "number" && <span className="admin-nav-count">{item.count}</span>}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
 
-        {error && <div className="form-status error admin-error">{error}</div>}
+          <div className="admin-content">
+            {error && <div className="form-status error admin-error">{error}</div>}
 
         {activeView === "overview" && (
           <>
@@ -334,7 +372,7 @@ export default function AdminPage() {
             <div className="admin-overview-grid">
               <section className="admin-panel glass">
                 <div className="admin-panel-heading">
-                  <div><span>Live feed</span><h2>Recent user activity</h2></div>
+                  <h2>Recent user activity</h2>
                   <button type="button" onClick={() => changeView("activity")}>View all</button>
                 </div>
                 <ActivityList items={activities.slice(0, 7)} onSelect={(item) => setSelected({ kind: item.kind, record: item.record })} />
@@ -343,7 +381,7 @@ export default function AdminPage() {
               <div className="admin-side-stack">
                 <section className="admin-panel glass">
                   <div className="admin-panel-heading">
-                    <div><span>Hiring</span><h2>Latest candidates</h2></div>
+                    <h2>Latest candidates</h2>
                     <button type="button" onClick={() => changeView("applications")}>View all</button>
                   </div>
                   {applications.length ? (
@@ -352,23 +390,26 @@ export default function AdminPage() {
                         <button type="button" key={application.id} onClick={() => setSelected({ kind: "application", record: application })}>
                           <span className="admin-candidate-avatar">{application.name?.charAt(0)?.toUpperCase() || "C"}</span>
                           <span><strong>{application.name}</strong><small>{application.jobTitle}</small></span>
-                          <span>›</span>
                         </button>
                       ))}
                     </div>
                   ) : <EmptyState title="No candidates yet" text="New career applications will appear here." />}
                 </section>
 
-                <section className="admin-panel glass">
-                  <div className="admin-panel-heading"><div><span>Demand</span><h2>Inquiry mix</h2></div></div>
-                  {topServices.length ? (
-                    <div className="admin-service-breakdown">
-                      {topServices.map(([service, count]) => (
-                        <div key={service}><span>{service}</span><strong>{count}</strong></div>
-                      ))}
-                    </div>
-                  ) : <p className="admin-panel-note">Service trends will appear after the first inquiry.</p>}
-                </section>
+                <details className="admin-panel glass admin-accordion admin-accordion-panel">
+                  <summary>
+                    <span className="admin-panel-heading"><h2>Inquiry mix</h2></span>
+                  </summary>
+                  <div className="admin-accordion-body">
+                    {topServices.length ? (
+                      <div className="admin-service-breakdown">
+                        {topServices.map(([service, count]) => (
+                          <div key={service}><span>{service}</span><strong>{count}</strong></div>
+                        ))}
+                      </div>
+                    ) : <p className="admin-panel-note">Service trends will appear after the first inquiry.</p>}
+                  </div>
+                </details>
               </div>
             </div>
           </>
@@ -378,7 +419,6 @@ export default function AdminPage() {
           <section className="admin-panel glass admin-records-panel">
             <div className="admin-records-toolbar">
               <div>
-                <span className="admin-section-kicker">Workspace</span>
                 <h2>{activeView === "leads" ? "Website inquiries" : activeView === "applications" ? "Job applications" : "User activity timeline"}</h2>
                 <p>{activeView === "leads" ? "Search and review every service request." : activeView === "applications" ? "Review candidate details, experience, resumes, and cover notes." : "A combined chronological feed of inquiries and career applications."}</p>
               </div>
@@ -443,6 +483,8 @@ export default function AdminPage() {
             )}
           </section>
         )}
+          </div>
+        </div>
       </div>
 
       {selected && <DetailModal selection={selected} onClose={() => setSelected(null)} />}
